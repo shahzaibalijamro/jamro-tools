@@ -81,7 +81,7 @@ export function WriteForUsSidebar() {
             Ready to contribute?
           </p>
           <p className="mt-1 text-[12px] leading-[1.4] opacity-90">
-            Guest posting is free for articles that meet our editorial standards.
+            Guest posting is $10 per approved article for content that meets our editorial standards.
           </p>
           <a
             href="#submission-guidelines"

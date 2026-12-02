@@ -1,8 +1,6 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { FaqSection } from "@/components/ui/faq-section";
-import { ToolInfoCard } from "@/components/tools/tool-info-card";
 import { calculateNetWorth, netWorthBenchmark } from "../logic/net-worth-calculator";
 
 const assetFields = [
@@ -27,14 +25,8 @@ export default function NetWorthCalculator() {
     return format(value);
   };
   const update = (setter: React.Dispatch<React.SetStateAction<number[]>>, index: number, value: string) => setter((current) => current.map((item, i) => i === index ? Math.max(0, Number(value) || 0) : item));
-  const faqItems = [
-    { q: "What is a net worth calculator?", a: "A net worth calculator totals your current assets and subtracts outstanding liabilities. The result may be positive, zero, or negative, and can be compared with the median for your age group." },
-    { q: "Is negative net worth bad?", a: "No. Negative net worth is common for younger adults, especially when student loans outweigh early assets. The direction of your year-over-year trend matters most." },
-    { q: "How often should I calculate my net worth?", a: "Quarterly is a useful cadence for most people, while an annual calculation is the minimum needed for a meaningful year-over-year comparison." },
-    { q: "How accurate is the calculation?", a: "The arithmetic is exact; accuracy depends on entering current market values for assets and current payoff balances for debts." },
-  ];
 
-  return <>
+  return (
     <section className="grid grid-cols-1 lg:grid-cols-12 gap-[24px] mb-[48px]">
       <div className="lg:col-span-5 space-y-[16px]">
         <div className="glass-panel p-[24px] rounded-xl shadow-sm">
@@ -51,7 +43,5 @@ export default function NetWorthCalculator() {
         <div className="glass-panel p-[24px] rounded-xl"><h3 className="text-[18px] font-semibold mb-[16px]">Age benchmark</h3><label className="block text-[14px] font-semibold text-on-surface-variant">Your age<input type="number" min="18" max="100" value={age} onChange={(e) => setAge(Math.min(100, Math.max(18, Number(e.target.value) || 18)))} className="mt-[4px] w-full px-[12px] py-[12px] bg-surface-container-lowest border border-outline-variant rounded-lg" /></label><div className="mt-[20px] flex items-end justify-between"><div><span className="text-[12px] text-on-surface-variant block">{ageLabel} median (2026)</span><strong className="text-[28px]">{format(median)}</strong></div><span className={`text-[14px] font-semibold ${netWorth >= median ? "text-green-600 dark:text-green-400" : "text-on-surface-variant"}`}>{netWorth >= median ? "Above median" : "Focus on your trajectory"}</span></div></div>
       </div>
     </section>
-    <ToolInfoCard title="About the Net Worth Calculator" content={["Net worth is total assets minus total liabilities. Enter current market values for what you own and current payoff balances for what you owe to create a dated snapshot of your financial position.", "For meaningful progress, repeat the same calculation quarterly or annually using the same categories and methodology. Compare your result with your age-group median, but pay closest attention to whether the number is growing over time."]} />
-    <FaqSection items={faqItems} />
-  </>;
+  );
 }

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 import type { BlogTeaser } from "@/lib/blog-teasers";
+import { renderInlineText } from "@/lib/format-inline-text";
 import type {
   ToolEditorialBlock,
   ToolLink,
@@ -14,21 +15,25 @@ export function ToolEditorialContent({ blocks }: { blocks?: ToolEditorialBlock[]
 
   return (
     <article data-tool-editorial className="space-y-[32px] text-on-surface">
-      {blocks.map((block) => {
+      {blocks.map((block, blockIndex) => {
+        const blockKey = block.key ?? `${block.type}-${blockIndex}`;
+
         if (block.type === "text") {
           return (
-            <section key={block.heading} className="space-y-[12px]">
+            <section key={blockKey} className="space-y-[12px]">
               <h2 className="text-[26px] font-bold leading-tight tracking-[-0.02em]">
                 {block.heading}
               </h2>
-              {block.paragraphs.map((paragraph) => (
-                <p key={paragraph} className="text-[16px] leading-[1.65] text-on-surface-variant">
-                  {paragraph}
+              {block.paragraphs.map((paragraph, pIndex) => (
+                <p key={`${blockKey}-p-${pIndex}`} className="text-[16px] leading-[1.65] text-on-surface-variant">
+                  {renderInlineText(paragraph)}
                 </p>
               ))}
               {block.bullets && block.bullets.length > 0 ? (
                 <ul className="list-disc space-y-[6px] pl-[22px] text-[16px] leading-[1.6] text-on-surface-variant">
-                  {block.bullets.map((item) => <li key={item}>{item}</li>)}
+                  {block.bullets.map((item, bIndex) => (
+                    <li key={`${blockKey}-b-${bIndex}`}>{renderInlineText(item)}</li>
+                  ))}
                 </ul>
               ) : null}
             </section>
@@ -37,22 +42,27 @@ export function ToolEditorialContent({ blocks }: { blocks?: ToolEditorialBlock[]
 
         if (block.type === "formulas") {
           return (
-            <section key={block.heading} className="space-y-[16px]">
+            <section key={blockKey} className="space-y-[16px]">
               <h2 className="text-[26px] font-bold leading-tight tracking-[-0.02em]">
                 {block.heading}
               </h2>
               <div className="space-y-[16px]">
-                {block.items.map((item) => (
-                  <div key={item.heading} className="rounded-xl border border-outline-variant bg-surface-container-lowest p-[20px] shadow-sm dark:bg-surface-container-low">
-                    <h3 className="text-[18px] font-bold leading-snug">{item.heading}</h3>
-                    <p className="mt-[12px] overflow-x-auto rounded-lg bg-surface-container-low px-[14px] py-[12px] font-mono text-[14px] font-semibold text-primary">
-                      {item.formula}
-                    </p>
-                    <div className="mt-[12px] space-y-[3px] text-[15px] leading-[1.55] text-on-surface-variant">
-                      {item.example.map((line) => <p key={line}>{line}</p>)}
+                {block.items.map((item, itemIndex) => {
+                  const itemKey = item.key ?? `${blockKey}-formula-${itemIndex}`;
+                  return (
+                    <div key={itemKey} className="rounded-xl border border-outline-variant bg-surface-container-lowest p-[20px] shadow-sm dark:bg-surface-container-low">
+                      <h3 className="text-[18px] font-bold leading-snug">{item.heading}</h3>
+                      <p className="mt-[12px] overflow-x-auto rounded-lg bg-surface-container-low px-[14px] py-[12px] font-mono text-[14px] font-semibold text-primary">
+                        {item.formula}
+                      </p>
+                      <div className="mt-[12px] space-y-[3px] text-[15px] leading-[1.55] text-on-surface-variant">
+                        {item.example.map((line, lIndex) => (
+                          <p key={`${itemKey}-ex-${lIndex}`}>{renderInlineText(line)}</p>
+                        ))}
+                      </div>
                     </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </section>
           );
@@ -60,41 +70,55 @@ export function ToolEditorialContent({ blocks }: { blocks?: ToolEditorialBlock[]
 
         if (block.type === "steps") {
           return (
-            <section key={block.heading} className="space-y-[16px]">
+            <section key={blockKey} className="space-y-[16px]">
               <h2 className="text-[26px] font-bold leading-tight tracking-[-0.02em]">
                 {block.heading}
               </h2>
               <div className="space-y-[24px]">
-                {block.groups.map((group) => (
-                  <div key={group.heading}>
-                    <h3 className="text-[18px] font-bold leading-snug">{group.heading}</h3>
-                    <ol className="mt-[10px] list-decimal space-y-[5px] pl-[22px] text-[16px] leading-[1.55] text-on-surface-variant">
-                      {group.steps.map((step) => <li key={step}>{step}</li>)}
-                    </ol>
-                    <div className="mt-[12px] border-l-[3px] border-primary pl-[14px] text-[15px] leading-[1.55] text-on-surface-variant">
-                      {group.example.map((line) => <p key={line}>{line}</p>)}
+                {block.groups.map((group, groupIndex) => {
+                  const groupKey = group.key ?? `${blockKey}-group-${groupIndex}`;
+                  return (
+                    <div key={groupKey}>
+                      <h3 className="text-[18px] font-bold leading-snug">{group.heading}</h3>
+                      <ol className="mt-[10px] list-decimal space-y-[5px] pl-[22px] text-[16px] leading-[1.55] text-on-surface-variant">
+                        {group.steps.map((step, sIndex) => (
+                          <li key={`${groupKey}-step-${sIndex}`}>{renderInlineText(step)}</li>
+                        ))}
+                      </ol>
+                      {group.example.length > 0 ? (
+                        <div className="mt-[12px] border-l-[3px] border-primary pl-[14px] text-[15px] leading-[1.55] text-on-surface-variant">
+                          {group.example.map((line, lIndex) => (
+                            <p key={`${groupKey}-ex-${lIndex}`}>{renderInlineText(line)}</p>
+                          ))}
+                        </div>
+                      ) : null}
                     </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </section>
           );
         }
 
         return (
-          <section key={block.heading} className="space-y-[16px]">
+          <section key={blockKey} className="space-y-[16px]">
             <h2 className="text-[26px] font-bold leading-tight tracking-[-0.02em]">
               {block.heading}
             </h2>
             <div className="grid grid-cols-1 gap-[12px] sm:grid-cols-2">
-              {block.items.map((item) => (
-                <div key={item.heading} className="rounded-xl border border-outline-variant bg-surface-container-lowest p-[18px] shadow-sm dark:bg-surface-container-low">
-                  <h3 className="text-[16px] font-bold leading-snug">{item.heading}</h3>
-                  <div className="mt-[8px] space-y-[3px] text-[14px] leading-[1.55] text-on-surface-variant">
-                    {item.lines.map((line) => <p key={line}>{line}</p>)}
+              {block.items.map((item, itemIndex) => {
+                const itemKey = item.key ?? `${blockKey}-example-${itemIndex}`;
+                return (
+                  <div key={itemKey} className="rounded-xl border border-outline-variant bg-surface-container-lowest p-[18px] shadow-sm dark:bg-surface-container-low">
+                    <h3 className="text-[16px] font-bold leading-snug">{item.heading}</h3>
+                    <div className="mt-[8px] space-y-[3px] text-[14px] leading-[1.55] text-on-surface-variant">
+                      {item.lines.map((line, lIndex) => (
+                        <p key={`${itemKey}-line-${lIndex}`}>{renderInlineText(line)}</p>
+                      ))}
+                    </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </section>
         );
@@ -118,9 +142,9 @@ export function ToolPageRail({
             Related Tools
           </h2>
           <div className="mt-[14px] grid grid-cols-1 gap-[10px] xl:grid-cols-2">
-            {relatedTools.map((tool) => (
+            {relatedTools.map((tool, index) => (
               <Link
-                key={tool.href}
+                key={tool.key ?? `${tool.href}-${index}`}
                 href={tool.href}
                 className="group flex min-h-[92px] flex-col justify-between rounded-xl border border-outline-variant bg-surface-container-lowest p-[14px] shadow-sm transition-colors hover:border-primary dark:bg-surface-container-low"
               >
@@ -146,7 +170,7 @@ export function ToolPageRail({
           </div>
           <div className="mt-[14px] divide-y divide-outline-variant">
             {blogs.map((post) => (
-              <article key={post._id} className="py-[14px] first:pt-0">
+              <article key={post._id ?? post.slug} className="py-[14px] first:pt-0">
                 <Link href={`/blog/${post.slug}`} className="group block rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
                   <h3 className="text-[15px] font-bold leading-snug text-on-surface group-hover:text-primary">
                     {post.title}

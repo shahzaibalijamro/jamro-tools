@@ -1,4 +1,5 @@
 import type { BlogPost } from "@/lib/types/blog";
+import type { SanityToolContent } from "@/lib/content/tools";
 
 export const FIXTURE_NOW = "2026-09-05T12:00:00.000Z";
 
@@ -41,3 +42,5 @@ export const fixtureContactResult = Object.freeze({
   _type: "contactQuery",
   createdAt: FIXTURE_NOW,
 });
+
+export const fixtureToolContentBySlug: Record<string, SanityToolContent> = {};

@@ -1,8 +1,6 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { FaqSection } from "@/components/ui/faq-section";
-import { ToolInfoCard } from "@/components/tools/tool-info-card";
 import { calculateIncomeTax, type FilingStatus } from "../logic/income-tax-calculator";
 
 const money = (value: number) => `$${Math.round(value).toLocaleString()}`;
@@ -17,12 +15,6 @@ export default function IncomeTaxCalculator() {
   const [credits, setCredits] = useState(0);
   const result = useMemo(() => calculateIncomeTax({ grossIncome, status, retirementContribution, useItemized, itemizedDeduction, withholding, credits }), [grossIncome, status, retirementContribution, useItemized, itemizedDeduction, withholding, credits]);
   const updateNumber = (setter: (value: number) => void, value: string) => setter(Math.max(0, Number(value) || 0));
-  const faqItems = [
-    { q: "What is an income tax calculator?", a: "It estimates federal income tax by subtracting deductions from gross income, applying progressive 2026 tax brackets, and comparing the result with your withholding." },
-    { q: "Is an income tax calculator accurate?", a: "The calculation is mathematically exact for the inputs and 2026 brackets provided, but actual returns may differ because of credits, AMT, additional income, and other tax rules." },
-    { q: "What is the difference between a deduction and a credit?", a: "A deduction reduces taxable income. A credit reduces the tax bill directly, dollar for dollar, and is generally more valuable than an equal deduction." },
-    { q: "How can I reduce taxable income in 2026?", a: "Common options include traditional 401(k) contributions, traditional IRA contributions, HSA contributions, and eligible above-the-line adjustments." },
-  ];
   return <>
     <section className="grid grid-cols-1 lg:grid-cols-12 gap-[24px] mb-[48px]">
       <div className="lg:col-span-5"><div className="glass-panel p-[24px] rounded-xl shadow-sm"><h3 className="text-[22px] leading-[28px] font-semibold mb-[24px] flex items-center gap-[8px]"><span className="material-symbols-outlined text-primary">request_quote</span>Tax inputs</h3><div className="space-y-[20px]">
@@ -36,7 +28,5 @@ export default function IncomeTaxCalculator() {
       <div className="lg:col-span-7"><div className="bg-[#263143] dark:bg-surface-container text-white dark:text-on-surface p-[32px] rounded-xl shadow-lg h-full"><span className="font-semibold text-[14px] uppercase tracking-wider opacity-80">Estimated 2026 federal tax</span><div className="text-[48px] font-black leading-tight mt-[8px] text-primary-fixed-dim">{money(result.taxAfterCredits)}</div><span className="text-[14px] opacity-80">Estimated tax after credits</span><div className="grid grid-cols-2 md:grid-cols-4 gap-[16px] mt-[28px]">{[["Taxable income", money(result.taxableIncome)], ["Effective rate", `${result.effective.toFixed(1)}%`], ["Marginal rate", `${result.marginal}%`], [result.balanceDue > 0 ? "Balance due" : "Estimated refund", money(result.balanceDue || result.refund)]].map(([label, value]) => <div key={label} className="border-t border-white/20 pt-[12px]"><span className="block text-[12px] opacity-70">{label}</span><strong className="text-[20px]">{value}</strong></div>)}</div></div></div>
     </section>
     <section className="glass-panel p-[24px] rounded-xl shadow-sm mb-[48px] overflow-x-auto"><h3 className="text-[22px] leading-[28px] font-semibold mb-[20px]">Tax bracket breakdown</h3><table className="w-full min-w-[520px] text-left"><thead><tr className="border-b border-outline-variant"><th className="py-[12px]">Rate</th><th>Income in bracket</th><th>Tax paid</th></tr></thead><tbody>{result.rows.map((row) => <tr key={row.rate} className="border-b border-outline-variant/50"><td className="py-[14px] font-semibold">{row.rate}%</td><td>{money(row.income)}</td><td className="font-bold text-primary">{money(row.tax)}</td></tr>)}</tbody></table><p className="text-[12px] text-on-surface-variant mt-[16px]">Brackets apply progressively to taxable income after deductions. This estimate excludes state tax, AMT, and many specialized credits.</p></section>
-    <ToolInfoCard title="About the Income Tax Calculator" content={["Estimate your 2026 federal income tax by entering gross income, filing status, retirement contributions, deductions, withholding, and credits. The calculator applies each progressive bracket to the income layer it covers, then reports taxable income, marginal rate, effective rate, and your projected refund or balance due.", "Tax figures use the 2026 IRS bracket thresholds and standard deductions described in the guide. Actual liability can vary with other income, itemized deductions, credits, state taxes, and changing tax law.", "/ How the estimate works", "Gross income is reduced by eligible above-the-line contributions and your selected deduction to find taxable income. Each bracket rate is then applied only to the dollars in that bracket, so your marginal rate is not the rate applied to every dollar.", "* Compare standard and itemized deductions", "* See how retirement contributions change taxable income", "* Check whether withholding is on track"]} />
-    <FaqSection items={faqItems} />
   </>;
 }

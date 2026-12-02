@@ -91,6 +91,11 @@ test("percentage workflow calculates and validates", async ({ page }) => {
 
 test("mortgage workflow preserves the captured payment and opens its schedule", async ({ page }) => {
   await page.goto("/tools/calculators/financial/mortgage-calculator");
+  await expect(page.locator("[data-tool-editorial]")).toBeVisible();
+  await expect(page.locator("[data-tool-faq]")).toBeVisible();
+  const jsonLdBlocks = await page.locator("script[type='application/ld+json']").allTextContents();
+  expect(jsonLdBlocks.length).toBeGreaterThanOrEqual(1);
+  expect(jsonLdBlocks[0]).toContain("FAQPage");
   await page.getByLabel("Home Price").fill("450000");
   await page.getByLabel("Down Payment ($)").fill("90000");
   await page.getByLabel("Interest Rate").fill("6.5");

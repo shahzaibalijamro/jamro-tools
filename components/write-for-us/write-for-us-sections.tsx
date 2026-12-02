@@ -68,13 +68,13 @@ export function WriteForUsSections() {
           <Icon name="edit_note" className="mt-1" />
           <div>
             <h2 className="mb-1 text-[20px] font-semibold leading-[1.4]">
-              Free to Submit, Carefully Reviewed
+              $10 Per Guest Post, Carefully Reviewed
             </h2>
             <p className="text-[16px] leading-[1.6] opacity-90">
               Are you a writer, developer, marketer, SEO professional, or industry expert with something genuinely valuable to share? Jamro Tools welcomes high-quality guest posts that educate our readers and provide practical value.
             </p>
             <p className="mt-3 text-[16px] leading-[1.6] opacity-90">
-              Guest posting is free, but that does not mean lower standards. Our editorial team reviews every submission, and we reserve the right to reject content that does not meet our requirements.
+              Guest posting is $10 per approved article, and every submission is held to strict editorial standards. Our editorial team reviews every article before publication, and we reserve the right to reject content that does not meet our requirements.
             </p>
           </div>
         </div>
@@ -175,7 +175,7 @@ export function WriteForUsSections() {
       <section id="content-quality" className="scroll-mt-28 md:scroll-mt-20">
         <SectionHeading icon="verified" number={3} title="Content Quality Is Important" tone="orange" />
         <div className={bodyClasses}>
-          <p>Jamro Tools accepts guest posts free of charge, and we expect every contributor to take the quality of their submission seriously. We do not charge contributors to submit or publish an approved article.</p>
+          <p>Publishing a guest post on Jamro Tools costs $10 per approved article, and we expect every contributor to take the quality of their submission seriously. Payment is only requested after your article passes editorial review and is approved for publication.</p>
           <p>In return, we expect:</p>
           <ul className={listClasses}>
             <li>Original, relevant content</li>
@@ -281,6 +281,7 @@ export function WriteForUsSections() {
             <li>Five frequently asked questions</li>
           </ul>
           <p>Submissions that do not include all required items will not be considered.</p>
+          <p>Once your article passes editorial review, we will confirm approval and send payment details for the <strong>$10 per guest post</strong> publication fee before publishing.</p>
         </div>
       </section>
 
@@ -291,7 +292,7 @@ export function WriteForUsSections() {
         <div className={bodyClasses}>
           <p>We are looking for contributors who want to educate, inform, and genuinely help our readers. If your main goal is simply to place backlinks, Jamro Tools is probably not the right publication for you.</p>
           <p>We want to hear from people with something valuable to share—knowledge, original insight, practical experience, or a good story.</p>
-          <p className="font-semibold text-[#111c2d] dark:text-on-surface">Guest posting is free. Quality is not negotiable.</p>
+          <p className="font-semibold text-[#111c2d] dark:text-on-surface">Guest posting is $10 per approved post. Quality is not negotiable.</p>
           <p>
             Send your finished submission to{" "}
             <a className="font-semibold text-[#004ac6] hover:underline dark:text-primary-fixed-dim" href="mailto:umeralijamro@gmail.com">

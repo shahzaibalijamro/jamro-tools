@@ -10,7 +10,7 @@ import { WriteForUsSidebar } from "@/components/write-for-us/write-for-us-sideba
 
 const title = "Guest Post Guidelines & Submit an Article | Jamro Tools";
 const description =
-  "Submit a free guest post to Jamro Tools. Review our guest post guidelines, accepted topics, content requirements, link policy, and submission process.";
+  "Submit a guest post to Jamro Tools ($10 per published guest post). Review our guest post guidelines, accepted topics, content requirements, link policy, and submission process.";
 const url = "https://jamrotools.com/write-for-us";
 
 export const metadata: Metadata = {

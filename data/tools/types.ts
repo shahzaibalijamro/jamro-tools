@@ -4,17 +4,20 @@ export interface ToolMetadataConfig {
 }
 
 export interface ToolFaqItem {
+  key?: string;
   q: string;
   a: string;
 }
 
 export interface ToolLink {
+  key?: string;
   title: string;
   href: string;
   description?: string;
 }
 
 export interface ToolTextBlock {
+  key?: string;
   type: "text";
   heading: string;
   paragraphs: string[];
@@ -22,9 +25,11 @@ export interface ToolTextBlock {
 }
 
 export interface ToolFormulaBlock {
+  key?: string;
   type: "formulas";
   heading: string;
   items: Array<{
+    key?: string;
     heading: string;
     formula: string;
     example: string[];
@@ -32,9 +37,11 @@ export interface ToolFormulaBlock {
 }
 
 export interface ToolStepsBlock {
+  key?: string;
   type: "steps";
   heading: string;
   groups: Array<{
+    key?: string;
     heading: string;
     steps: string[];
     example: string[];
@@ -42,9 +49,11 @@ export interface ToolStepsBlock {
 }
 
 export interface ToolExamplesBlock {
+  key?: string;
   type: "examples";
   heading: string;
   items: Array<{
+    key?: string;
     heading: string;
     lines: string[];
   }>;
